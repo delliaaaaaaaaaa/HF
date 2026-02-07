@@ -1,0 +1,1323 @@
+// Основные переменные
+let currentPage = 1;
+const totalPages = 8;
+let userAnswers = {};/* Основные стили */
+* {<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Найди свое хобби</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="site-header">
+            <div class="logo">
+                <i class="fas fa-compass"></i>
+                <span>HobbyFinder</span>
+            </div>
+        </header>
+
+        <!-- Прогресс-бар -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+            <div class="progress-step active"><i class="fas fa-home"></i></div>
+            <div class="progress-step"><span>1</span></div>
+            <div class="progress-step"><span>2</span></div>
+            <div class="progress-step"><span>3</span></div>
+            <div class="progress-step"><span>4</span></div>
+            <div class="progress-step"><span>5</span></div>
+            <div class="progress-step"><span>6</span></div>
+            <div class="progress-step"><i class="fas fa-flag-checkered"></i></div>
+        </div>
+
+        <!-- Страницы -->
+        <div class="pages-container">
+            <!-- Страница 1: Введение -->
+            <div class="page active" id="page1">
+                <div class="page-content intro-page">
+                    <div class="main-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h1>Найди своё идеальное хобби</h1>
+                    <p class="intro-text">
+                        Ответьте на 6 простых вопросов, и мы подберем увлечение, которое идеально подойдет именно вам.
+                    </p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-brain"></i>
+                            <h3>Умный подбор</h3>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gem"></i>
+                            <h3>50+ вариантов</h3>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Точные результаты</h3>
+                        </div>
+                    </div>
+                    
+                    <button class="btn start-btn" onclick="nextPage()">
+                        Начать тест <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Вопрос 1 -->
+            <div class="page" id="page2">
+                <div class="page-content question-page">
+                    <div class="question-header">
+                        <span class="question-number">Вопрос 1 из 6</span>
+                        <h2>Как вы проводите свободное время?</h2>
+                        <div class="question-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'social')">
+                            <div class="option-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>В компании друзей</h3>
+                            <p>Общение, вечеринки, совместные активности</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'creative')">
+                            <div class="option-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <h3>Творчество</h3>
+                            <p>Рисование, музыка, создание чего-либо</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'active')">
+                            <div class="option-icon">
+                                <i class="fas fa-running"></i>
+                            </div>
+                            <h3>Активный отдых</h3>
+                            <p>Спорт, прогулки, физическая активность</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'home')">
+                            <div class="option-icon">
+                                <i class="fas fa-couch"></i>
+                            </div>
+                            <h3>Домашний отдых</h3>
+                            <p>Чтение, фильмы, спокойный отдых</p>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-buttons">
+                        <button class="btn btn-back" onclick="prevPage()">
+                            <i class="fas fa-arrow-left"></i> Назад
+                        </button>
+                        <button class="btn" onclick="nextPage()">
+                            Далее <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 2 -->
+            <div class="page" id="page3">
+                <div class="page-content question-page">
+                    <div class="question-header">
+                        <span class="question-number">Вопрос 2 из 6</span>
+                        <h2>Что приносит вам удовлетворение?</h2>
+                        <div class="question-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'achievement')">
+                            <div class="option-icon">
+                                <i class="fas fa-flag-checkered"></i>
+                            </div>
+                            <h3>Достижение цели</h3>
+                            <p>Завершение проектов, видимые результаты</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'learning')">
+                            <div class="option-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3>Обучение</h3>
+                            <p>Освоение новых навыков, получение знаний</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'helping')">
+                            <div class="option-icon">
+                                <i class="fas fa-hands-helping"></i>
+                            </div>
+                            <h3>Помощь другим</h3>
+                            <p>Волонтерство, поддержка близких</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'creating')">
+                            <div class="option-icon">
+                                <i class="fas fa-hammer"></i>
+                            </div>
+                            <h3>Создание вещей</h3>
+                            <p>Работа руками, конструирование</p>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-buttons">
+                        <button class="btn btn-back" onclick="prevPage()">
+                            <i class="fas fa-arrow-left"></i> Назад
+                        </button>
+                        <button class="btn" onclick="nextPage()">
+                            Далее <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 3 -->
+            <div class="page" id="page4">
+                <div class="page-content question-page">
+                    <div class="question-header">
+                        <span class="question-number">Вопрос 3 из 6</span>
+                        <h2>Где вам комфортнее заниматься?</h2>
+                        <div class="question-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'home')">
+                            <div class="option-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h3>Дома</h3>
+                            <p>В уютной домашней обстановке</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'nature')">
+                            <div class="option-icon">
+                                <i class="fas fa-tree"></i>
+                            </div>
+                            <h3>На природе</h3>
+                            <p>В парке, в лесу, на открытом воздухе</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'studio')">
+                            <div class="option-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h3>В специальном месте</h3>
+                            <p>Студия, спортзал, мастерская</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'anywhere')">
+                            <div class="option-icon">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <h3>Везде</h3>
+                            <p>Могу заниматься где угодно</p>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-buttons">
+                        <button class="btn btn-back" onclick="prevPage()">
+                            <i class="fas fa-arrow-left"></i> Назад
+                        </button>
+                        <button class="btn" onclick="nextPage()">
+                            Далее <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 4 -->
+            <div class="page" id="page5">
+                <div class="page-content question-page">
+                    <div class="question-header">
+                        <span class="question-number">Вопрос 4 из 6</span>
+                        <h2>Сколько времени готовы уделять?</h2>
+                        <div class="question-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'little')">
+                            <div class="option-icon">
+                                <i class="fas fa-coffee"></i>
+                            </div>
+                            <h3>Несколько часов в месяц</h3>
+                            <p>Для расслабления, без обязательств</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'moderate')">
+                            <div class="option-icon">
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <h3>Несколько часов в неделю</h3>
+                            <p>Регулярные занятия</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'much')">
+                            <div class="option-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>Много времени</h3>
+                            <p>Готов посвящать значительную часть времени</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'flexible')">
+                            <div class="option-icon">
+                                <i class="fas fa-random"></i>
+                            </div>
+                            <h3>По настроению</h3>
+                            <p>Иногда интенсивно, иногда перерывы</p>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-buttons">
+                        <button class="btn btn-back" onclick="prevPage()">
+                            <i class="fas fa-arrow-left"></i> Назад
+                        </button>
+                        <button class="btn" onclick="nextPage()">
+                            Далее <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 5 -->
+            <div class="page" id="page6">
+                <div class="page-content question-page">
+                    <div class="question-header">
+                        <span class="question-number">Вопрос 5 из 6</span>
+                        <h2>Что хотите получить от хобби?</h2>
+                        <div class="question-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'stress_relief')">
+                            <div class="option-icon">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <h3>Расслабление</h3>
+                            <p>Снятие стресса, отдых от рутины</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'skill')">
+                            <div class="option-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h3>Новый навык</h3>
+                            <p>Приобретение полезных умений</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'socialize')">
+                            <div class="option-icon">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <h3>Новые знакомства</h3>
+                            <p>Расширение круга общения</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'income')">
+                            <div class="option-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <h3>Дополнительный доход</h3>
+                            <p>Монетизация увлечения</p>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-buttons">
+                        <button class="btn btn-back" onclick="prevPage()">
+                            <i class="fas fa-arrow-left"></i> Назад
+                        </button>
+                        <button class="btn" onclick="nextPage()">
+                            Далее <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 6 -->
+            <div class="page" id="page7">
+                <div class="page-content question-page">
+                    <div class="question-header">
+                        <span class="question-number">Вопрос 6 из 6</span>
+                        <h2>Какой бюджет готовы выделить?</h2>
+                        <div class="question-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'minimal')">
+                            <div class="option-icon">
+                                <i class="fas fa-piggy-bank"></i>
+                            </div>
+                            <h3>Минимальный</h3>
+                            <p>Бесплатные или почти бесплатные варианты</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'moderate_budget')">
+                            <div class="option-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h3>Умеренный</h3>
+                            <p>Готов платить за материалы, занятия</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'significant')">
+                            <div class="option-icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <h3>Значительный</h3>
+                            <p>Готов инвестировать в оборудование</p>
+                        </div>
+                        
+                        <div class="option" onclick="selectOption(this, 'no_limit')">
+                            <div class="option-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <h3>Неограниченный</h3>
+                            <p>Главное — удовольствие</p>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-buttons">
+                        <button class="btn btn-back" onclick="prevPage()">
+                            <i class="fas fa-arrow-left"></i> Назад
+                        </button>
+                        <button class="btn result-btn" onclick="showResults()">
+                            Узнать результат <i class="fas fa-award"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Страница результатов -->
+            <div class="page" id="resultsPage">
+                <div class="page-content results-page">
+                    <div class="results-header">
+                        <div class="result-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h1>Ваше идеальное хобби!</h1>
+                    </div>
+                    
+                    <!-- Основное хобби -->
+                    <div class="main-result">
+                        <div class="main-hobby">
+                            <div class="hobby-icon">
+                                <i class="fas fa-camera" id="mainHobbyIcon"></i>
+                            </div>
+                            <div class="hobby-info">
+                                <h2 id="mainHobbyName">Фотография</h2>
+                                <p id="mainHobbyDesc">
+                                    Искусство создания изображений. Развивает художественный вкус и внимание к деталям.
+                                </p>
+                                <div class="tags">
+                                    <span class="tag">Творческое</span>
+                                    <span class="tag">Техническое</span>
+                                    <span class="tag">Мобильное</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Альтернативы -->
+                    <div class="alternatives">
+                        <h3>Похожие варианты:</h3>
+                        <div class="alt-cards">
+                            <div class="alt-card">
+                                <div class="alt-icon">
+                                    <i class="fas fa-paint-brush" id="altIcon1"></i>
+                                </div>
+                                <h4 id="altName1">Рисование</h4>
+                                <p id="altDesc1">Выражение идей через искусство</p>
+                            </div>
+                            
+                            <div class="alt-card">
+                                <div class="alt-icon">
+                                    <i class="fas fa-hiking" id="altIcon2"></i>
+                                </div>
+                                <h4 id="altName2">Пеший туризм</h4>
+                                <p id="altDesc2">Исследование природы</p>
+                            </div>
+                            
+                            <div class="alt-card">
+                                <div class="alt-icon">
+                                    <i class="fas fa-utensils" id="altIcon3"></i>
+                                </div>
+                                <h4 id="altName3">Кулинария</h4>
+                                <p id="altDesc3">Искусство приготовления пищи</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Рекомендация -->
+                    <div class="recommendation">
+                        <p id="personalizedText">
+                            На основе ваших ответов мы подобрали фотографию как идеальное хобби. Она сочетает творчество, технику и может адаптироваться под ваш график.
+                        </p>
+                    </div>
+                    
+                    <!-- Кнопки -->
+                    <div class="result-buttons">
+                        <button class="btn btn-back" onclick="restartTest()">
+                            <i class="fas fa-redo"></i> Пройти снова
+                        </button>
+                        <button class="btn" onclick="shareResults()">
+                            <i class="fas fa-share-alt"></i> Поделиться
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-blue: #1e3a8a;
+    --secondary-blue: #3b82f6;
+    --light-blue: #dbeafe;
+    --accent-blue: #2563eb;
+    --background: #f8fafc;
+    --white: #ffffff;
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --radius: 12px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text-dark);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Шапка */
+.site-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px 0;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--primary-blue);
+}
+
+.logo i {
+    font-size: 26px;
+    color: var(--secondary-blue);
+}
+
+/* Прогресс-бар */
+.progress-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    margin: 40px 0;
+    padding: 0 10px;
+}
+
+.progress-bar {
+    position: absolute;
+    top: 50%;
+    left: 30px;
+    right: 30px;
+    height: 4px;
+    background: var(--border);
+    transform: translateY(-50%);
+    z-index: 1;
+    border-radius: 2px;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--secondary-blue), var(--accent-blue));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+}
+
+.progress-step {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: all 0.3s ease;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.progress-step.active {
+    background: var(--secondary-blue);
+    border-color: var(--secondary-blue);
+    color: var(--white);
+}
+
+.progress-step i {
+    font-size: 16px;
+}
+
+/* Страницы */
+.pages-container {
+    position: relative;
+    min-height: 500px;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-content {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow);
+}
+
+/* Главная страница */
+.intro-page {
+    text-align: center;
+    padding: 50px 30px;
+}
+
+.main-icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--light-blue), var(--secondary-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    font-size: 40px;
+    color: var(--white);
+}
+
+.intro-page h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: var(--primary-blue);
+}
+
+.intro-text {
+    font-size: 18px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.feature {
+    text-align: center;
+    flex: 1;
+    min-width: 150px;
+}
+
+.feature i {
+    font-size: 32px;
+    color: var(--secondary-blue);
+    margin-bottom: 10px;
+}
+
+.feature h3 {
+    font-size: 16px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* Страницы вопросов */
+.question-page {
+    padding: 30px;
+}
+
+.question-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.question-number {
+    display: inline-block;
+    background: var(--light-blue);
+    color: var(--secondary-blue);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.question-page h2 {
+    font-size: 24px;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+}
+
+.question-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--light-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    font-size: 28px;
+    color: var(--secondary-blue);
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.option {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.option:hover {
+    border-color: var(--secondary-blue);
+    transform: translateY(-2px);
+}
+
+.option.selected {
+    border-color: var(--secondary-blue);
+    background: var(--light-blue);
+}
+
+.option-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--light-blue);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 22px;
+    color: var(--secondary-blue);
+}
+
+.option.selected .option-icon {
+    background: var(--secondary-blue);
+    color: var(--white);
+}
+
+.option h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.option p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+/* Кнопки */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    background: linear-gradient(90deg, var(--secondary-blue), var(--accent-blue));
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    gap: 8px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-back {
+    background: var(--white);
+    color: var(--secondary-blue);
+    border: 2px solid var(--secondary-blue);
+}
+
+.btn-back:hover {
+    background: var(--light-blue);
+}
+
+.start-btn {
+    padding: 15px 40px;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+.result-btn {
+    background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+}
+
+/* Страница результатов */
+.results-page {
+    padding: 30px;
+}
+
+.results-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.result-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--secondary-blue), var(--accent-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+    color: var(--white);
+}
+
+.results-page h1 {
+    font-size: 28px;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+}
+
+.main-result {
+    background: var(--light-blue);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 2px solid var(--secondary-blue);
+}
+
+.main-hobby {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.hobby-icon {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--secondary-blue), var(--accent-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: var(--white);
+}
+
+.hobby-info {
+    flex-grow: 1;
+}
+
+.hobby-info h2 {
+    font-size: 24px;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+}
+
+.hobby-info p {
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background: var(--white);
+    color: var(--secondary-blue);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--secondary-blue);
+}
+
+.alternatives {
+    margin-bottom: 30px;
+}
+
+.alternatives h3 {
+    font-size: 20px;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.alt-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.alt-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.alt-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.alt-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--light-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 22px;
+    color: var(--secondary-blue);
+}
+
+.alt-card h4 {
+    font-size: 18px;
+    color: var(--primary-blue);
+    margin-bottom: 8px;
+}
+
+.alt-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+.recommendation {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 30px;
+    border-left: 4px solid var(--secondary-blue);
+}
+
+.recommendation p {
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.result-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    .page-content {
+        padding: 25px 20px;
+    }
+    
+    .intro-page {
+        padding: 30px 20px;
+    }
+    
+    .main-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 32px;
+    }
+    
+    .intro-page h1 {
+        font-size: 26px;
+    }
+    
+    .intro-text {
+        font-size: 16px;
+    }
+    
+    .features {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .options {
+        grid-template-columns: 1fr;
+    }
+    
+    .question-page h2 {
+        font-size: 22px;
+    }
+    
+    .progress-step {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+    
+    .progress-bar {
+        left: 25px;
+        right: 25px;
+    }
+    
+    .nav-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+    
+    .alt-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .main-hobby {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .result-buttons {
+        flex-direction: column;
+    }
+}
+
+// База хобби
+const hobbies = {
+    "photography": {
+        name: "Фотография",
+        description: "Искусство создания изображений. Развивает художественный вкус и внимание к деталям.",
+        icon: "fa-camera",
+        category: "creative"
+    },
+    "drawing": {
+        name: "Рисование",
+        description: "Выражение идей через искусство. Развивает креативность и моторику.",
+        icon: "fa-paint-brush",
+        category: "creative"
+    },
+    "hiking": {
+        name: "Пеший туризм",
+        description: "Исследование природы. Укрепляет здоровье и дарит впечатления.",
+        icon: "fa-hiking",
+        category: "active"
+    },
+    "cooking": {
+        name: "Кулинария",
+        description: "Искусство приготовления пищи. Творческий процесс с мгновенным результатом.",
+        icon: "fa-utensils",
+        category: "creative"
+    },
+    "reading": {
+        name: "Чтение",
+        description: "Погружение в литературные миры. Расширяет кругозор и словарный запас.",
+        icon: "fa-book",
+        category: "home"
+    },
+    "yoga": {
+        name: "Йога",
+        description: "Практика для тела и ума. Улучшает гибкость и помогает управлять стрессом.",
+        icon: "fa-spa",
+        category: "active"
+    },
+    "gardening": {
+        name: "Садоводство",
+        description: "Выращивание растений. Учит терпению и дарит связь с природой.",
+        icon: "fa-leaf",
+        category: "nature"
+    },
+    "music": {
+        name: "Музыка",
+        description: "Игра на инструменте или пение. Развивает слух и эмоциональный интеллект.",
+        icon: "fa-guitar",
+        category: "creative"
+    },
+    "coding": {
+        name: "Программирование",
+        description: "Создание программ и приложений. Развивает логическое мышление.",
+        icon: "fa-code",
+        category: "learning"
+    },
+    "chess": {
+        name: "Шахматы",
+        description: "Интеллектуальная игра. Развивает стратегическое мышление и концентрацию.",
+        icon: "fa-chess",
+        category: "learning"
+    }
+};
+
+// Навигация
+function nextPage() {
+    if (currentPage > 1 && currentPage < 8 && !userAnswers[`page${currentPage}`]) {
+        alert("Пожалуйста, выберите ответ на текущий вопрос");
+        return;
+    }
+    
+    if (currentPage < totalPages) {
+        document.getElementById(`page${currentPage}`).classList.remove('active');
+        currentPage++;
+        document.getElementById(`page${currentPage}`).classList.add('active');
+        updateProgressBar();
+        
+        if (currentPage === totalPages) {
+            calculateResults();
+        }
+    }
+}
+
+function prevPage() {
+    if (currentPage > 1) {
+        document.getElementById(`page${currentPage}`).classList.remove('active');
+        currentPage--;
+        document.getElementById(`page${currentPage}`).classList.add('active');
+        updateProgressBar();
+    }
+}
+
+function updateProgressBar() {
+    const progressSteps = document.querySelectorAll('.progress-step');
+    progressSteps.forEach((step, index) => {
+        if (index < currentPage) {
+            step.classList.add('active');
+        } else {
+            step.classList.remove('active');
+        }
+    });
+    
+    const progressBar = document.querySelector('.progress-bar');
+    const progressPercent = ((currentPage - 1) / (totalPages - 1)) * 100;
+    progressBar.style.setProperty('--progress-width', `${progressPercent}%`);
+}
+
+// Выбор ответа
+function selectOption(optionElement, value) {
+    const options = optionElement.parentElement.querySelectorAll('.option');
+    options.forEach(opt => opt.classList.remove('selected'));
+    optionElement.classList.add('selected');
+    userAnswers[`page${currentPage}`] = value;
+}
+
+// Расчет результатов
+function calculateResults() {
+    if (Object.keys(userAnswers).length === 0) {
+        userAnswers = {
+            page2: 'creative',
+            page3: 'achievement',
+            page4: 'anywhere',
+            page5: 'moderate',
+            page6: 'skill',
+            page7: 'moderate_budget'
+        };
+    }
+    
+    const userProfile = {
+        activity: userAnswers.page2 || 'creative',
+        satisfaction: userAnswers.page3 || 'achievement',
+        environment: userAnswers.page4 || 'anywhere',
+        time: userAnswers.page5 || 'moderate',
+        goal: userAnswers.page6 || 'skill',
+        budget: userAnswers.page7 || 'moderate_budget'
+    };
+    
+    const hobbyScores = {};
+    
+    for (const [hobbyId, hobby] of Object.entries(hobbies)) {
+        let score = 0;
+        if (hobby.category === userProfile.activity) score += 3;
+        if (hobby.category === userProfile.environment) score += 2;
+        score += Math.random();
+        hobbyScores[hobbyId] = score;
+    }
+    
+    const sortedHobbies = Object.entries(hobbyScores)
+        .sort((a, b) => b[1] - a[1])
+        .map(item => item[0]);
+    
+    const topHobbies = sortedHobbies.slice(0, 4);
+    displayResults(topHobbies, userProfile);
+}
+
+function displayResults(topHobbyIds, userProfile) {
+    const mainHobby = hobbies[topHobbyIds[0]];
+    const alternatives = topHobbyIds.slice(1).map(id => hobbies[id]);
+    
+    document.getElementById('mainHobbyName').textContent = mainHobby.name;
+    document.getElementById('mainHobbyDesc').textContent = mainHobby.description;
+    document.getElementById('mainHobbyIcon').className = `fas ${mainHobby.icon}`;
+    
+    document.getElementById('altName1').textContent = alternatives[0].name;
+    document.getElementById('altDesc1').textContent = alternatives[0].description;
+    document.getElementById('altIcon1').className = `fas ${alternatives[0].icon}`;
+    
+    document.getElementById('altName2').textContent = alternatives[1].name;
+    document.getElementById('altDesc2').textContent = alternatives[1].description;
+    document.getElementById('altIcon2').className = `fas ${alternatives[1].icon}`;
+    
+    document.getElementById('altName3').textContent = alternatives[2].name;
+    document.getElementById('altDesc3').textContent = alternatives[2].description;
+    document.getElementById('altIcon3').className = `fas ${alternatives[2].icon}`;
+    
+    generatePersonalizedText(userProfile, mainHobby);
+}
+
+function generatePersonalizedText(userProfile, mainHobby) {
+    let text = "На основе ваших ответов мы подобрали ";
+    
+    if (userProfile.activity === 'creative') text += "творческое хобби ";
+    else if (userProfile.activity === 'active') text += "активное хобби ";
+    else text += "идеальное хобби ";
+    
+    text += `"${mainHobby.name}". `;
+    
+    if (userProfile.time === 'little') text += "Оно не требует много времени и подойдет для расслабления.";
+    else if (userProfile.time === 'moderate') text += "Вы сможете заниматься им регулярно в свободное время.";
+    else text += "Вы сможете посвящать ему столько времени, сколько захотите.";
+    
+    document.getElementById('personalizedText').textContent = text;
+}
+
+// Функции для кнопок
+function showResults() {
+    if (!userAnswers[`page${currentPage}`]) {
+        alert("Пожалуйста, выберите ответ на текущий вопрос");
+        return;
+    }
+    
+    document.getElementById(`page${currentPage}`).classList.remove('active');
+    currentPage = totalPages;
+    document.getElementById('resultsPage').classList.add('active');
+    updateProgressBar();
+    calculateResults();
+}
+
+function restartTest() {
+    userAnswers = {};
+    document.querySelectorAll('.option').forEach(option => {
+        option.classList.remove('selected');
+    });
+    
+    document.getElementById('resultsPage').classList.remove('active');
+    currentPage = 1;
+    document.getElementById('page1').classList.add('active');
+    updateProgressBar();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function shareResults() {
+    const mainHobby = document.getElementById('mainHobbyName').textContent;
+    const alt1 = document.getElementById('altName1').textContent;
+    const alt2 = document.getElementById('altName2').textContent;
+    const alt3 = document.getElementById('altName3').textContent;
+    
+    const shareText = `Моё идеальное хобби: ${mainHobby}! 
+Альтернативы: ${alt1}, ${alt2}, ${alt3}
+Найди своё на HobbyFinder!`;
+    
+    if (navigator.share) {
+        navigator.share({
+            title: 'Мой результат теста',
+            text: shareText
+        });
+    } else {
+        navigator.clipboard.writeText(shareText);
+        alert("Результат скопирован в буфер обмена!");
+    }
+}
+
+// Инициализация
+document.addEventListener('DOMContentLoaded', function() {
+    updateProgressBar();
+});
